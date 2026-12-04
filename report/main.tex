@@ -1,0 +1,74 @@
+% DSA103 project – one-page data story (Marvin Schmid)
+% Layout reproduces DataStoryTemplate.docx: A4, margins 2.5 cm (top/left/right) and 2.0 cm (bottom),
+% EB Garamond 11 pt, line spacing 1.1, no paragraph spacing, headings 13 pt.
+% Overleaf: compiler pdfLaTeX (default) works; XeLaTeX also works.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}\setmainfont{EB Garamond}
+\else
+  \usepackage[T1]{fontenc}\usepackage[lining]{ebgaramond}
+\fi
+\usepackage[a4paper,top=2.5cm,left=2.5cm,right=2.5cm,bottom=2.0cm]{geometry}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage[super,comma,sort&compress]{natbib}
+
+\linespread{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\fontsize{13}{15}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{1pt}
+\pagestyle{empty}
+
+\begin{document}
+
+{\fontsize{20}{22}\selectfont\bfseries Which leaf metabolites look like drugs?\par}
+\vspace{2pt}
+{\large Marvin Schmid \textperiodcentered{} 04.12.2026\par}
+\vspace{2pt}
+
+\section*{Introduction}
+Plants are a key source of medicines: about a third of all small-molecule drugs approved since 1981 are natural products or derived from them.\cite{newman2020}
+Walker et al.\ characterised the leaf metabolomes of 457 tropical and 339 temperate plant species with chemical properties that drug discovery also uses to screen for bioactive molecules.\cite{walker2023}
+Here I ask: \emph{which metabolite families in tropical leaves are the most drug-like?}
+I rebuild their metabolite table in Python and score every compound for drug-likeness.
+
+\section*{Methods}
+Feature annotations and the molecular network of the tropical dataset came from Dryad.\cite{walkerdryad}
+Following the authors' R pipeline, I took the most common annotation per feature, then per network component, assigned their eight metabolite families from the NPClassifier pathway and superclass,\cite{kim2021} and collapsed identical structures (SMILES).
+This reproduces the original 2,779 compounds.
+With RDKit\cite{rdkit} I computed Lipinski's rule of five (Ro5; pass $\leq$1 violation of MW $\leq$ 500, LogP $\leq$ 5, H-bond donors $\leq$ 5, acceptors $\leq$ 10)\cite{lipinski1997} and the quantitative estimate of drug-likeness (QED, 0--1).\cite{bickerton2012}
+Families were compared by Kruskal--Wallis test (SciPy\cite{scipy}) and bootstrap 95\% CI of the median.
+Code, data and metadata: project repository (\texttt{README.md}).
+
+\section*{Results}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_druglikeness.pdf}
+  \caption{Drug-likeness of 2,779 tropical leaf metabolites by family ($n$ in brackets).
+  \textbf{A}~QED per compound (box: median, quartiles).
+  \textbf{B}~Share of compounds with $\leq$1 Ro5 violation. \textbf{C}~Molecular weight vs.\ LogP; grey: Ro5 limits.}
+\end{figure}
+\vspace{-6pt}
+Drug-likeness differed between families (Kruskal--Wallis $H = 268$, $p < 10^{-50}$, $\varepsilon^2 = 0.09$; Fig.~1A).
+Alkaloids scored highest (median QED 0.61, 95\% CI 0.58--0.63), followed by coumarins (0.54) and lignans (0.50); terpenoids, which make up 55\% of all compounds, reached only 0.40.
+Overall, 77\% of compounds passed the rule of five (Fig.~1B); fatty acids passed almost as often as alkaloids (91\% vs.\ 92\%) but had a low QED (0.32).
+
+\section*{Discussion}
+Alkaloids are the most drug-like family, matching their long history as medicines.\cite{newman2020}
+Fatty acids show that passing the rule of five is not enough: QED also penalises flexible chains without rings.
+Many terpenoids and flavonoids are too large or too lipophilic for oral drugs (Fig.~1C).
+As Walker et al.\ found that families overlap strongly in chemical space,\cite{walker2023} family explains only 9\% of QED variation ($\varepsilon^2$), so single compounds should be ranked, not whole families.
+Limits: annotations are predicted, QED covers oral drugs only, two families are small, and drug-likeness is not bioactivity, so the top alkaloids and coumarins should next be tested in bioassays.
+
+\newpage
+\section*{References}
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

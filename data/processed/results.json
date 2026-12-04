@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "features_annotated": 27029,
+    "components_with_smiles": 3778,
+    "unique_smiles": 3364,
+    "in_8_families": 2779,
+    "parse_failures": 0,
+    "analysed": 2779
+  },
+  "tests": {
+    "kruskal_H": 268.0606572210244,
+    "kruskal_p": 3.943798774270378e-54,
+    "epsilon_squared": 0.09421171317972733,
+    "overall_QED_median": 0.4362006408826548,
+    "overall_Ro5_pass_pct": 77.25800647715005
+  }
+}

@@ -1,0 +1,14 @@
+[project]
+name = "dsa103-project-druglikeness"
+version = "1.0.0"
+description = "DSA103 small project: drug-likeness of leaf metabolite families (Walker et al. 2023 data)"
+authors = [{ name = "Marvin Schmid" }]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.3",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "matplotlib>=3.9",
+    "rdkit>=2025.3",
+]
