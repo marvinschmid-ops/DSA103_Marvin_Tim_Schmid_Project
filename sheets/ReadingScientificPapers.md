@@ -31,12 +31,12 @@ The leaf metabolome of 457 tropical and 339 temperate plant species can be summa
 
 ## 3. Especially well done, interesting, or unclear
 
-- ✅ Very good data and code availability (flat data and R code on Dryad, workflow on OSF) – I could rebuild their metabolite table in Python and got the same counts.
-- ✅ Interesting idea to translate chemistry into the trait language of ecology; the same properties are used in drug discovery (my project uses this link).
-- ✅ Replication across two continents/datasets.
-- ❓ Unclear why so much effort goes into describing the eight families when Fig. 2 shows that they overlap.
-- ❓ Terminology (hypervolume, lumpiness, "metabolic functional trait") is heavy for non-ecologists.
-- ❓ Why exactly these five representatives per cluster? Other choices would give slightly different axes.
+- Very good data and code availability (flat data and R code on Dryad, workflow on OSF) – I could rebuild their metabolite table in Python and got the same counts.
+- Interesting idea to translate chemistry into the trait language of ecology; the same properties are used in drug discovery (my project uses this link).
+- Replication across two continents/datasets.
+- Unclear why so much effort goes into describing the eight families when Fig. 2 shows that they overlap.
+- Terminology (hypervolume, lumpiness, "metabolic functional trait") is heavy for non-ecologists.
+- Why exactly these five representatives per cluster? Other choices would give slightly different axes.
 
 ## 4. Summary / assessment (eLife style)
 
