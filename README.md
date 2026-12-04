@@ -71,8 +71,9 @@ Tested with Python 3.13, pandas 3.0.5, numpy 2.5.3, scipy 1.18.1, matplotlib 3.1
 After re-running the script copy the new figure: `cp figures/fig1_druglikeness.pdf report/figures/`.
 
 ## Use of AI
-Code, text drafts and sheet drafts were developed with an AI assistant (Claude, Anthropic) and reviewed,
-checked and edited by me. All numbers in the data story come from `data/processed/results.json` and `family_summary.csv`.
+An AI assistant (Claude, Anthropic) was used to help with coding and as writing support, turning my key words
+into raw drafts of the texts. I reviewed, checked and edited all code and text. All numbers in the data story
+come from `data/processed/results.json` and `family_summary.csv`.
 
 ## References
 - Walker TWN et al. (2023) Leaf metabolic traits reveal hidden dimensions of plant form and function. *Sci. Adv.* 9, eadi4029. doi:10.1126/sciadv.adi4029
